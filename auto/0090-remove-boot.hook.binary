@@ -4,18 +4,18 @@ set -e
 
 # remove boot
 
-rm -rf ./binary/var/cache/*
-rm -rf ./binary/vmlinuz
-rm -rf ./binary/initrd.img
-rm -rf ./binary/boot/*
-rm ./filesystem.squashfs || true
-rm -rf ./isolinux || true
+rm -rf ./var/cache/*
+rm -rf ./vmlinuz
+rm -rf ./initrd.img
+rm -rf ./boot/*
+rm ../filesystem.squashfs || true
+rm -rf ../isolinux || true
 
-sudo mksquashfs ./binary ./filesystem.squashfs -b 1M -comp xz
-cp -r ./binary/isolinux/ ./isolinux/
-rm -rf ./binary/*
-mkdir -p ./binary/live
-cp -r ./isolinux/ ./binary/isolinux/
-cp ./chroot/boot/initrd.img* ./binary/live/initrd.img
-cp ./chroot/boot/vmlinuz* ./binary/live/vmlinuz
-cp ./filesystem.squashfs ./binary/live/
+sudo mksquashfs . ../filesystem.squashfs -b 1M -comp xz
+cp -r ./isolinux/ ../isolinux/
+rm -rf ./*
+mkdir -p ./live
+cp -r ../isolinux/ ./isolinux/
+cp ../chroot/boot/initrd.img* ./live/initrd.img
+cp ../chroot/boot/vmlinuz* ./live/vmlinuz
+cp ../filesystem.squashfs ./live/
