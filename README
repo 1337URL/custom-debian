@@ -1,0 +1,6 @@
+To build image run commands:
+sudo apt update
+sudo apt install live-build git squashfs-tools
+sudo lb clean
+lb config --config https://gitlab.jyu.fi/ualaurin/custom-debian.git
+sudo lb build
