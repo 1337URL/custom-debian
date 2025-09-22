@@ -1,0 +1,10 @@
+bind9
+ifupdown
+iproute2
+iptables
+iputils-ping
+isc-dhcp-client
+isc-dhcp-common
+isc-dhcp-server
+ssh
+qemu-guest-agent

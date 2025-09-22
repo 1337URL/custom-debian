@@ -1,0 +1,69 @@
+#!/bin/sh
+usermod -p 8A/EEcLHhtEHo root
+SYSTEMD_DIR="/etc/systemd/system"
+
+
+Cmdline ()
+{
+        # Reading kernel command line
+        for _PARAMETER in $(cat /proc/cmdline)
+        do
+                case "${_PARAMETER}" in
+                        live-config.debug|debug)
+                                LIVE_CONFIG_DEBUG="true"
+                                ;;
+
+                        live-config.norootautologin|norootautologin)
+                                LIVE_CONFIG_NOROOTAUTOLOGIN="true"
+                                ;;
+                esac
+        done
+}
+
+Init ()
+{
+        # Do nothing if not booted in live mode
+        if ! grep -q "boot=live" /proc/cmdline
+        then
+                exit 0
+        fi
+
+        # Disables root console autologin.
+        case "${LIVE_CONFIG_NOROOTAUTOLOGIN}" in
+                true)
+                        exit 0
+                        ;;
+        esac
+
+        # Check if configuration already happened
+        # if [ -e $SYSTEMD_DIR/getty@tty1.service.d/live-config_autologin.conf ]
+        # then
+        #         exit 0
+        # fi
+}
+
+Config ()
+{
+        # Configure autologin
+        for NUMBER in $(seq 1 6)
+        do
+                GETTY_SERVICE_D=$SYSTEMD_DIR/getty@tty${NUMBER}.service.d
+                CONF=$GETTY_SERVICE_D/live-config_autologin.conf
+                mkdir -p $GETTY_SERVICE_D
+
+
+                cat > $CONF << EOF
+[Service]
+Type=idle
+ExecStart=
+ExecStart=-/sbin/agetty --autologin root --noclear %I \$TERM
+EOF
+                systemctl daemon-reload
+        done
+}
+
+Cmdline
+Init
+Config
+
+exit 0

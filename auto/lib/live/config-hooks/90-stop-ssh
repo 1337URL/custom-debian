@@ -1,0 +1,42 @@
+#!/bin/sh
+
+Cmdline ()
+{
+        # Reading kernel command line
+        for _PARAMETER in $(cat /proc/cmdline)
+        do
+                case "${_PARAMETER}" in
+                        live-config.startssh|startssh)
+                                LIVE_CONFIG_STARTSSH="true"
+                                ;;
+                esac
+        done
+}
+
+Init ()
+{
+        # Do nothing if not booted in live mode
+        if ! grep -q "boot=live" /proc/cmdline
+        then
+                exit 0
+        fi
+
+        # Let ssh be.
+        case "${LIVE_CONFIG_STARTSSH}" in
+                true)
+                        exit 0
+                        ;;
+        esac
+
+}
+
+Config ()
+{
+    systemctl stop ssh
+}
+
+Cmdline
+Init
+Config
+
+exit 0

@@ -1,0 +1,24 @@
+#!/bin/sh
+
+set -e
+
+lb config noauto \
+	--apt-indices false \
+    --apt-recommends false \
+    -b iso \
+    --bootappend-live "boot=live components splash hooks=filesystem" \
+    --bootloader syslinux \
+    -d trixie \
+    --memtest none \
+    --firmware-binary false \
+    --firmware-chroot false \
+    --debootstrap-options "--variant=minbase" \
+    --chroot-filesystem none \
+    "${@}"
+
+cp -r auto/isolinux config/bootloaders/
+cp -r auto/lib config/includes.chroot_after_packages
+cp auto/custom.list.chroot config/package-lists/
+cp auto/dev.list.chroot config/package-lists/
+cp auto/0090-remove-boot.hook.binary config/hooks/live/
+cp auto/0080-edit-dhclient.hook.chroot config/hooks/live/
