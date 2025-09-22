@@ -4,18 +4,18 @@ set -e
 
 # remove boot
 
-rm -rf /home/url/proxmox/lb-dir/binary/var/cache/*
-rm -rf /home/url/proxmox/lb-dir/binary/vmlinuz
-rm -rf /home/url/proxmox/lb-dir/binary/initrd.img
-rm -rf /home/url/proxmox/lb-dir/binary/boot/*
-rm /home/url/proxmox/lb-dir/filesystem.squashfs || true
-rm -rf /home/url/proxmox/lb-dir/isolinux || true
+rm -rf ./binary/var/cache/*
+rm -rf ./binary/vmlinuz
+rm -rf ./binary/initrd.img
+rm -rf ./binary/boot/*
+rm ./filesystem.squashfs || true
+rm -rf ./isolinux || true
 
-sudo mksquashfs /home/url/proxmox/lb-dir/binary /home/url/proxmox/lb-dir/filesystem.squashfs -b 1M -comp xz
-cp -r /home/url/proxmox/lb-dir/binary/isolinux/ /home/url/proxmox/lb-dir/isolinux/
-rm -rf /home/url/proxmox/lb-dir/binary/*
-mkdir -p /home/url/proxmox/lb-dir/binary/live
-cp -r /home/url/proxmox/lb-dir/isolinux/ /home/url/proxmox/lb-dir/binary/isolinux/
-cp /home/url/proxmox/lb-dir/chroot/boot/initrd.img* /home/url/proxmox/lb-dir/binary/live/initrd.img
-cp /home/url/proxmox/lb-dir/chroot/boot/vmlinuz* /home/url/proxmox/lb-dir/binary/live/vmlinuz
-cp /home/url/proxmox/lb-dir/filesystem.squashfs /home/url/proxmox/lb-dir/binary/live/
+sudo mksquashfs ./binary ./filesystem.squashfs -b 1M -comp xz
+cp -r ./binary/isolinux/ ./isolinux/
+rm -rf ./binary/*
+mkdir -p ./binary/live
+cp -r ./isolinux/ ./binary/isolinux/
+cp ./chroot/boot/initrd.img* ./binary/live/initrd.img
+cp ./chroot/boot/vmlinuz* ./binary/live/vmlinuz
+cp ./filesystem.squashfs ./binary/live/
