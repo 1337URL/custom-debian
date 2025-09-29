@@ -22,3 +22,4 @@ cp auto/custom.list.chroot config/package-lists/
 cp auto/dev.list.chroot config/package-lists/
 cp auto/0090-remove-boot.hook.binary config/hooks/live/
 cp auto/0080-edit-dhclient.hook.chroot config/hooks/live/
+cp auto/0070-edit-apt-sources-list.hook.chroot config/hooks/live/

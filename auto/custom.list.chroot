@@ -8,3 +8,4 @@ isc-dhcp-common
 isc-dhcp-server
 ssh
 qemu-guest-agent
+dpkg-dev
