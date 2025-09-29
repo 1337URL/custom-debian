@@ -1,0 +1,17 @@
+#!/bin/sh
+
+set -e
+
+mkdir ./usr/local/cyberb-pkgs
+
+cat > ./etc/apt/preferences.d/cyberb.pref << EOF
+#Set local repo to force install
+Package: *
+Pin: origin ""
+Pin-Priority: 1000
+EOF
+
+cat > ./etc/apt/sources.list.d/cyberb.list << EOF
+deb [trusted=yes] file:/usr/local/cyberb-pkgs ./
+EOF
+
